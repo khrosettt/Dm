@@ -1,0 +1,20 @@
+name: compilar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: unzip -o '*.zip' -d mod
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
+      - run: gradle -p mod build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: zportal
+          path: mod/build/libs/
